@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 247 249 252;
+  --surface: 255 255 255;
+  --soft: 241 245 252;
+  --ink: 30 41 59;
+  --muted: 100 116 139;
+  --line: 232 237 245;
+  --primary: 99 102 241;
+  --sky: 56 189 248;
+  --mint: 52 211 153;
+  --amber: 251 191 36;
+  --rose: 244 114 182;
+  --violet: 167 139 250;
+}
+.dark {
+  --bg: 15 18 32;
+  --surface: 24 28 46;
+  --soft: 32 37 60;
+  --ink: 232 236 247;
+  --muted: 150 160 186;
+  --line: 44 50 78;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  @apply bg-bg text-ink font-sans antialiased;
+  background-image:
+    radial-gradient(60rem 30rem at 10% -10%, rgb(var(--primary) / 0.08), transparent 60%),
+    radial-gradient(50rem 28rem at 100% 0%, rgb(var(--sky) / 0.08), transparent 60%);
+  background-attachment: fixed;
+}
+::selection { background: rgb(var(--primary) / 0.2); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgb(var(--line)); border-radius: 999px; border: 2px solid rgb(var(--surface)); }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--muted) / 0.5); }
+
+@layer components {
+  .card { @apply min-w-0 rounded-3xl border border-line bg-surface shadow-card; }
+  .card-pad { @apply p-5 sm:p-6; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-3.5 py-2 text-sm font-semibold text-ink transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-card active:translate-y-0 disabled:opacity-50 disabled:pointer-events-none; }
+  .btn-primary { @apply border-transparent bg-gradient-to-br from-primary to-violet text-white shadow-glow hover:border-transparent hover:brightness-110; }
+  .input { @apply w-full rounded-xl border border-line bg-surface px-3.5 py-2 text-sm text-ink outline-none transition placeholder:text-muted/70 focus:border-primary focus:ring-4 focus:ring-primary/10; }
+  .th { @apply whitespace-nowrap px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-muted; }
+  .td { @apply whitespace-nowrap px-4 py-2.5 text-sm; }
+}
+
+.recharts-tooltip-wrapper { outline: none; }
+.recharts-text { fill: rgb(var(--muted)); font-size: 12px; }
+.recharts-cartesian-grid line { stroke: rgb(var(--line)); }
+.skeleton { position: relative; overflow: hidden; background: rgb(var(--soft)); }
+.skeleton::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(var(--surface) / 0.7), transparent); animation: shimmer 1.6s infinite; }
